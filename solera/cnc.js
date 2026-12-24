@@ -88,7 +88,7 @@ export class Cnc {
     new ResizeObserver(() => { if (canvas.isConnected) this.look(this.near, 0); }).observe(canvas.parentElement);
   }
   load(cut, start, tell) {
-    this.view?.dispose(); this.prog = program(cut); this.player = new Player(this.prog, SHEET, BIT, this.stage.coarse ? 1700 : 2400); this.player.every = this.prog.duration / 5; this.view = new CutView(this.stage, this.player, { material: 'mdf' }); this.view.tool.visible = false; this.stage.content.add(this.view.group);
+    this.view?.dispose(); this.prog = program(cut); this.player = new Player(this.prog, SHEET, BIT, this.stage.coarse ? 1700 : 2400); this.player.every = this.prog.duration / 5; this.view = new CutView(this.stage, this.player, { material: 'mdf' }); this.view.tool.visible = false; this.view.material.uniforms.uCut.value.set(0.8, 0.73, 0.64); this.stage.content.add(this.view.group);
     this.load1 = this.count = 0; this.tell = tell; this.want = null; this.playing = false; this.player.seek(start); this.place(); this.look(true, 0); this.stage.restart();
   }
   get time() { return this.want ?? this.player.time; }
@@ -105,16 +105,18 @@ export class Cnc {
   pace(dt, on) {
     const s = this.stage, set = (v) => { if ((s.scale ?? 1) !== v) { s.scale = v; s.resize(); } }; if (!on) { this.load1 = 0; this.count = 0; return set(1); }
     if (s.sent === this.seen) return; this.seen = s.sent; this.load1 += s.gpuTime ?? 0; if (++this.count < 14) return;
-    const avg = this.load1 / this.count; this.load1 = this.count = 0; if (avg > 42 && (s.scale ?? 1) > 0.55) set(Math.max(0.55, (s.scale ?? 1) * 0.8));
+    const avg = this.load1 / this.count; this.load1 = this.count = 0; if (avg > 42 && (s.scale ?? 1) > 0.7) set(Math.max(0.7, (s.scale ?? 1) * 0.8));
   }
+  /** Distância entre a fresa e o centro da câmera: nos saltos longos o corte espera a câmera chegar. */
+  lag() { return this.stage.flight ? 0 : Math.hypot(this.now.x - this.at.x, this.now.y - this.at.y); }
   tick(dt) {
     dt = Math.max(0, dt); // o primeiro quadro pode vir com o relógio um pouco atrás
     if (!this.player || !this.stage.canvas.isConnected) return false; const { player: p, prog } = this; let busy = false;
     if (this.want !== null) { p.seek(this.want, 24); if (Math.abs(p.time - this.want) < 1e-6 || p.time >= prog.duration) this.want = null; busy = true; }
-    else if (this.playing) { p.seek(Math.min(prog.duration, p.time + dt * (this.near ? 7 : 60)), 12); if (p.time >= prog.duration - 1e-6) this.playing = false; busy = true; }
+    else if (this.playing) { p.seek(Math.min(prog.duration, p.time + dt * (this.near ? 7 * Math.min(1, Math.max(0.04, 1.25 - this.lag() / 45)) : 60)), 12); if (p.time >= prog.duration - 1e-6) this.playing = false; busy = true; }
     if (busy) { this.place(); this.tell(); }
     if (this.playing) this.m.spin.rotation.z -= dt * 34;
-    if (this.near && !this.stage.flight) { const k = 1 - Math.exp(-dt * 5), d = V(this.now.x - this.at.x, this.now.y - this.at.y, 0); if (d.lengthSq() > 0.01) { d.multiplyScalar(k); this.at.add(d); this.stage.controls.target.add(d); this.stage.camera.position.add(d); busy = true; } } else if (this.near) this.at.set(this.now.x, this.now.y, 0);
+    if (this.near && !this.stage.flight) { const k = 1 - Math.exp(-dt * 7), d = V(this.now.x - this.at.x, this.now.y - this.at.y, 0); if (d.lengthSq() > 0.01) { d.multiplyScalar(k); this.at.add(d); this.stage.controls.target.add(d); this.stage.camera.position.add(d); busy = true; } } else if (this.near) this.at.set(this.now.x, this.now.y, 0);
     if (this.dust(dt, this.now, this.playing && this.now.z < 0)) busy = true;
     this.pace(dt, busy && this.playing); if (busy) this.stage.touch(); return busy;
   }
