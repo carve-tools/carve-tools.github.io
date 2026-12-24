@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout | Solera</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="shop">
+<header>
+  <a class="brand" href="./">Solera <span>by carve.tools</span></a>
+  <a class="back" href="./">Back to the models</a>
+  <a class="lang" href="../checkout.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português</a>
+</header>
+<main>
+  <div id="pagar" class="pay" hidden>
+    <section class="alert" aria-labelledby="a-titulo">
+      <div>
+        <h2 id="a-titulo">You are buying files. The solera does not come ready-made.</h2>
+        <p>You download the package and cut it at home, or have it cut. Nothing ships by mail.</p>
+        <div class="lists">
+          <div><h3>In the package</h3><ul class="in"><li>Full-size plan</li><li>Assembly manual</li><li>Cutting files</li><li>3D models</li></ul></div>
+          <div><h3>Not included</h3><ul class="out"><li>An assembled solera</li><li>Cut parts</li><li>MDF and screws</li></ul></div>
+        </div>
+      </div>
+      <div class="sheets"><img src="../img/en/torres/cor-08.webp" alt=""><img src="../img/en/torres/cor-01.webp" alt=""></div>
+    </section>
+    <form id="compra" novalidate>
+      <h1>Checkout</h1>
+      <fieldset>
+        <legend>Your details</legend>
+        <p class="field"><label for="c-mail">Email</label><input id="c-mail" type="email" autocomplete="email" required aria-describedby="c-mail-e c-mail-d"><span class="wrong" id="c-mail-e"></span><small id="c-mail-d">The files are sent to this address.</small></p>
+        <p class="field"><label for="c-nome">Name</label><input id="c-nome" autocomplete="name" maxlength="80" required aria-describedby="c-nome-e"><span class="wrong" id="c-nome-e"></span></p>
+      </fieldset>
+      <fieldset>
+        <legend>Payment</legend>
+        <p id="recusado" class="refused" role="alert" tabindex="-1" hidden>The card was declined and nothing was charged. Check the details or use another card.</p>
+        <div class="methods">
+          <label class="method"><input type="radio" name="como" value="cartao" checked><span>Card</span><span class="brands"><img src="../img/bandeiras/visa.svg" width="42" height="28" alt="Visa"><img src="../img/bandeiras/mastercard.svg" width="42" height="28" alt="Mastercard"><img src="../img/bandeiras/amex.svg" width="42" height="28" alt="American Express"><img src="../img/bandeiras/elo.svg" width="42" height="28" alt="Elo"></span></label>
+          <div id="cartao" class="card">
+            <p class="field wide"><label for="c-num">Card number</label><span class="with"><input id="c-num" inputmode="numeric" autocomplete="cc-number" placeholder="1234 1234 1234 1234" aria-describedby="c-num-e"><img id="c-logo" width="42" height="28" alt="" hidden></span><span class="wrong" id="c-num-e"></span></p>
+            <p class="field"><label for="c-val">Expiry</label><input id="c-val" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" aria-describedby="c-val-e"><span class="wrong" id="c-val-e"></span></p>
+            <p class="field"><label for="c-cod">Security code</label><input id="c-cod" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" aria-describedby="c-cod-e c-cod-d"><span class="wrong" id="c-cod-e"></span><small id="c-cod-d">3 digits on the back of the card</small></p>
+            <p class="field wide"><label for="c-dono">Name on card</label><input id="c-dono" autocomplete="cc-name" maxlength="80" aria-describedby="c-dono-e"><span class="wrong" id="c-dono-e"></span></p>
+            <p class="field"><label for="c-pais">Country</label><select id="c-pais" autocomplete="billing country"></select></p>
+            <p class="field"><label for="c-cep">Postal code</label><input id="c-cep" autocomplete="billing postal-code" maxlength="12" aria-describedby="c-cep-e"><span class="wrong" id="c-cep-e"></span></p>
+          </div>
+          <label class="method"><input type="radio" name="como" value="google"><span>Google Pay</span><svg class="gpay" viewBox="0 6.6 24 10.8" aria-hidden="true"><g transform="translate(0 7.235) scale(.16515)"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></g><path d="M10.464 7.785v6.9h.886V11.89h1.465c.603 0 1.11-.196 1.522-.588a1.911 1.911 0 00.635-1.464 1.92 1.92 0 00-.635-1.456 2.125 2.125 0 00-1.522-.598zm2.427.85a1.156 1.156 0 01.823.365 1.176 1.176 0 010 1.686 1.171 1.171 0 01-.877.357H11.35V8.635h1.487a1.156 1.156 0 01.054 0zm4.124 1.175c-.842 0-1.477.308-1.907.925l.781.491c.288-.417.68-.626 1.175-.626a1.255 1.255 0 01.856.323 1.009 1.009 0 01.366.785v.202c-.34-.193-.774-.289-1.3-.289-.617 0-1.11.145-1.479.434-.37.288-.554.677-.554 1.165a1.476 1.476 0 00.525 1.156c.35.308.785.463 1.305.463.61 0 1.098-.27 1.465-.81h.038v.655h.848v-2.909c0-.61-.19-1.09-.568-1.44-.38-.35-.896-.525-1.551-.525zm2.263.154l1.946 4.422-1.098 2.38h.915L24 9.963h-.965l-1.368 3.391h-.02l-1.406-3.39zm-2.146 2.368c.494 0 .88.11 1.156.33 0 .372-.147.696-.44.973a1.413 1.413 0 01-.997.414 1.081 1.081 0 01-.69-.232.708.708 0 01-.293-.578c0-.257.12-.47.363-.647.24-.173.54-.26.9-.26Z"/></svg></label>
+          <p id="google" class="card" hidden>You choose the card and confirm in Google Pay.</p>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Before you pay</legend>
+        <details><summary>What the purchase allows</summary><ul><li>Print the plan and manual for your own use.</li><li>Cut and assemble the parts for your workshop, or have a shop cut them for you.</li><li>You may not copy, publish, pass on or resell the files, or make the parts for sale.</li></ul></details>
+        <p class="field"><label class="ok"><input type="checkbox" id="c-dig" required aria-describedby="c-dig-e"> I understand I will receive digital files, not a finished solera</label><span class="wrong" id="c-dig-e"></span></p>
+        <p class="field"><label class="ok"><input type="checkbox" id="c-ok" required aria-describedby="c-ok-e"> I accept the license</label><span class="wrong" id="c-ok-e"></span></p>
+      </fieldset>
+      <button class="btn" id="c-pagar">Pay</button>
+      <p class="demo">Demo: nothing is charged or sent.</p>
+    </form>
+    <aside aria-labelledby="resumo-t"><h2 id="resumo-t">Your order</h2><div id="resumo"></div></aside>
+  </div>
+  <div id="vazio" class="plain" hidden><h1>Your cart is empty</h1><p>Choose a model and add it to the cart to buy.</p><a class="btn" href="./#modelos">See the models</a></div>
+  <div id="pronto" class="plain" hidden>
+    <h1 tabindex="-1">Purchase complete</h1>
+    <p id="p-texto"></p>
+    <p id="p-pago"></p>
+    <ul id="p-itens" class="got"></ul>
+    <p class="test">Demo: nothing was charged or sent, and the files are not available to download yet.</p>
+    <a class="btn" href="./">Back to the models</a>
+  </div>
+</main>
+<footer><p><b>Solera</b> by carve.tools</p><p>Demo site. Prices and unreleased models are examples, and the forms send nothing.</p></footer>
+<script type="module" src="../checkout.js"></script>
+</body>
+</html>

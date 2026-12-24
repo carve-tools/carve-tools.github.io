@@ -1,6 +1,126 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Solera</title>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://carve-solera.web.app/">
-<script>location.replace("https://carve-solera.web.app/" + location.search + location.hash)</script>
-</head><body><a href="https://carve-solera.web.app/">Solera</a></body></html>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solera: soleras de violão para cortar e montar</title>
+<meta name="description" content="Projetos completos de solera para violão clássico e folk: planta em tamanho real, manual de montagem, arquivos de corte e modelos 3D.">
+<!-- No domínio definitivo, estes endereços precisam ser completos (https://...). -->
+<link rel="alternate" hreflang="pt-BR" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="alternate" hreflang="x-default" href="en/">
+<!--so-pt--><script>try { const l = localStorage.getItem('idioma') ?? (/^pt/i.test(navigator.language) ? 'pt-BR' : 'en'); if (l === 'en') location.replace('en/' + location.search + location.hash); } catch {}</script><!--/so-pt-->
+<link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="viewer/viewer.js">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#modelos">Ir para os modelos</a>
+
+<div class="hero" id="topo">
+  <header>
+    <a class="brand" href="#topo">Solera <span>by carve.tools</span></a>
+    <nav aria-label="Principal"><a href="#modelos">Modelos</a><a href="#pacote">O pacote</a><a href="#corte">Como cortar</a><!--loja--><a href="#pronta">Solera pronta</a><!--/loja--></nav>
+    <a class="lang" href="en/" hreflang="en" lang="en" data-lang="en">English</a>
+    <!--loja--><button class="bag" data-bag aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h2.6l2.5 11.2h10.3l2.3-8H6"/><circle cx="9" cy="19.3" r="1.5"/><circle cx="16.6" cy="19.3" r="1.5"/></svg><b id="conta" hidden></b></button><!--/loja-->
+  </header>
+  <div class="view" id="vista">
+    <canvas id="c3d" tabindex="0" aria-label="Solera em 3D. Arraste para girar."></canvas>
+    <img id="espera" src="img/m-torres.webp" data-photo="m" width="900" height="1020" alt="Solera Torres SE 114 montada">
+    <div class="panel">
+      <div class="acts" role="group" aria-label="Mexer na solera"><button data-do="open" aria-pressed="false">Abrir o molde</button><button data-do="gate" aria-pressed="false">Tirar o portão</button><button data-do="apart" aria-pressed="false">Separar as peças</button><button data-do="build" aria-pressed="false">Ver a montagem</button></div>
+      <p class="said" role="status"></p>
+    </div>
+    <button class="full" id="cheia" aria-pressed="false">Tela cheia</button>
+  </div>
+  <div class="intro">
+    <h1>Faça a solera do seu violão</h1>
+    <p>Você compra o projeto e corta em MDF: à mão, na sua CNC ou numa empresa de corte. Depois monta seguindo o manual.</p>
+    <div class="offer" data-offer></div>
+  </div>
+</div>
+
+<nav class="models" id="modelos" aria-label="Escolha o modelo"></nav>
+<div class="offer phone" data-offer></div>
+
+<section class="ways">
+  <figure class="big"><img src="img/d-abre-torres.webp" data-photo="d-abre" width="1300" height="900" alt="Molde aberto em duas metades, com os pinos de cima levantados" loading="lazy"><figcaption><h3>O molde abre como um livro</h3><p>Tire os dois pinos de cima e as metades giram no pino de baixo. O violão sai sem forçar as laterais.</p></figcaption></figure>
+  <figure><img src="img/d-corte-torres.webp" data-photo="d-corte" width="1300" height="900" alt="Solera cortada ao meio, mostrando a base, o molde e os pés" loading="lazy"><figcaption><h3>A base já tem a curva do tampo</h3><p>A concavidade fica na própria base, e o rebaixo do molde deixa espaço para a sobra do tampo.</p></figcaption></figure>
+  <figure><img src="img/d-portao-torres.webp" data-photo="d-portao" width="1300" height="900" alt="Solera vista por baixo, com o portão do braço descido" loading="lazy"><figcaption><h3>O portão do braço sai por baixo</h3><p>Gire a tramela e ele desce. Para fechar, empurre de volta e trave.</p></figcaption></figure>
+</section>
+
+<section class="pack" id="pacote">
+  <div class="head"><h2>O que vem no pacote</h2><p id="nota">Clique em cada parte para ver o que tem dentro.</p></div>
+  <div class="parts" id="partes" role="tablist" aria-label="Partes do pacote">
+    <button role="tab" id="t-planta" data-tab="planta" aria-controls="palco" aria-selected="true"><span class=""><img src="img/pt-BR/torres/mesa-m.webp" alt=""></span><b>Planta em tamanho real</b><small>Para cortar à mão</small></button>
+    <button role="tab" id="t-manual" data-tab="manual" aria-controls="palco" aria-selected="false" tabindex=-1><span class="top"><img src="img/pt-BR/torres/cor-04.webp" alt=""></span><b>Manual de montagem</b><small>18 folhas</small></button>
+    <button role="tab" id="t-corte" data-tab="corte" aria-controls="palco" aria-selected="false" tabindex=-1><span class="sheet"><img src="img/chapa-2-torres.webp" alt=""></span><b>Arquivos de corte</b><small>G-code e DXF</small></button>
+    <button role="tab" id="t-modelos" data-tab="modelos" aria-controls="palco" aria-selected="false" tabindex=-1><span class="fit"><img src="img/p/x-tudo.webp" alt=""></span><b>Modelos 3D</b><small>21 peças</small></button>
+  </div>
+  <div class="inside" id="palco" role="tabpanel" aria-labelledby="t-planta">
+    <div class="line"><p id="legenda"></p><div id="comandos"></div></div>
+    <div id="mostra"></div>
+    <div class="shelf"><button id="antes" aria-label="Item anterior">Anterior</button><ul id="itens"></ul><button id="depois" aria-label="Próximo item">Próximo</button></div>
+  </div>
+  <div class="offer" data-offer></div>
+</section>
+
+<section class="cut" id="corte">
+  <div class="head"><h2>Você não precisa ter uma CNC</h2></div>
+  <div class="three">
+    <article class="lead">
+      <h3>Mande cortar</h3>
+      <p>Marcenarias, empresas de corte de placas e makerspaces cortam MDF por encomenda. Você não precisa entender da máquina: entrega os arquivos e recebe as peças.</p>
+      <ol><li>Envie os arquivos de corte, os modelos 3D e a folha do manual com o desenho das chapas.</li><li>A empresa vê material, medidas, fresa e tempo, e passa o preço.</li><li>Você busca as peças, lixa, cola e monta.</li></ol>
+      <dl data-ready><div><dt>Material</dt><dd>2 chapas de 1200 × 750 mm</dd></div><div><dt>Espessura</dt><dd>MDF de 19,5 mm</dd></div><div><dt>Tempo de máquina</dt><dd>cerca de 3 horas</dd></div></dl>
+    </article>
+    <article>
+      <h3>Corte na sua CNC</h3>
+      <p>O G-code está pronto para Mach3, com fresa reta de 6,35 mm. Em outra máquina, gere o percurso a partir do DXF e, para a curva da base, do modelo 3D.</p>
+    </article>
+    <article>
+      <h3>Corte à mão</h3>
+      <p>Cole a planta na chapa, corte com serra tico-tico ou de fita e acerte com a tupia. A curva da base leva mais trabalho: a planta traz as profundidades e dois gabaritos para conferir.</p>
+    </article>
+  </div>
+</section>
+
+<!--loja--><section class="other">
+  <form class="ask" id="pedido" data-done="Pedido anotado. Avisamos por e-mail se o modelo entrar na lista.">
+    <div><h3>Não encontrou o seu violão?</h3><p>Solicite o modelo. Os mais pedidos são desenhados primeiro.</p></div>
+    <p><label for="p-qual">Qual violão?</label><input id="p-qual" placeholder="Construtor, modelo, ano" required></p>
+    <p><label for="p-mail">E-mail</label><input id="p-mail" type="email" autocomplete="email" required></p>
+    <button class="btn">Solicitar modelo</button>
+  </form>
+</section><!--/loja-->
+
+<!--loja--><section class="ready" id="pronta">
+  <div><h2>Quer a solera pronta?</h2><p>Ainda não produzimos. Entre na lista de interesse: ela decide quais modelos fabricar primeiro, e você fica sabendo antes.</p><img src="img/m-torres.webp" data-photo="m" width="900" height="1020" alt="" loading="lazy"></div>
+  <form id="interesse" data-done="Seu nome está na lista. Avisamos por e-mail quando houver soleras prontas.">
+    <p class="which">Modelo: <b data-name>Torres SE 114</b> <a href="#modelos">Trocar</a></p>
+    <label for="i-nome">Nome</label><input id="i-nome" autocomplete="name" required>
+    <label for="i-mail">E-mail</label><input id="i-mail" type="email" autocomplete="email" required>
+    <button class="btn pale">Entrar na lista</button>
+    <p class="fine">Sem compromisso e sem pagamento.</p>
+  </form>
+</section><!--/loja-->
+
+<section class="faq">
+  <h2>Dúvidas</h2>
+  <div>
+    <details><summary>Preciso saber usar programa 3D?</summary><p>Não. A planta e o manual são PDFs. Os modelos 3D são um extra para quem quer adaptar o projeto.</p></details>
+    <details data-ready><summary>O que compro além dos arquivos?</summary><p>Duas chapas de MDF, cavilhas de madeira de 1/2", três pinos de aço de 3/4", um parafuso e cola. As medidas e quantidades estão no manual.</p></details>
+    <details><summary>E se o meu MDF tiver outra espessura?</summary><p>O projeto conta com 19,5 mm. Meça a chapa antes de cortar: com outra espessura, os encaixes ficam folgados ou não entram.</p></details>
+    <details><summary>Posso repassar os arquivos?</summary><p>Não. A compra vale para a sua oficina, e você pode mandar uma empresa cortar para você.</p></details>
+  </div>
+</section>
+
+<footer><p><b>Solera</b> by carve.tools</p><!--loja--><p>Site de demonstração. Preços e modelos ainda não lançados são exemplos, e os formulários não enviam nada.</p><!--/loja--></footer>
+
+<!--loja--><dialog id="janela" aria-labelledby="j-titulo"><button class="x" aria-label="Fechar">Fechar</button><div id="j-corpo"></div></dialog>
+<dialog id="carrinho" class="drawer" aria-labelledby="c-titulo"><div class="top"><h2 id="c-titulo">Carrinho</h2><p id="c-quantos"></p><button class="x" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="c-corpo"></div><div id="c-pe" class="foot"></div></dialog><!--/loja-->
+<script type="module" src="main.js"></script>
+<script type="module" src="pacote.js"></script>
+</body>
+</html>

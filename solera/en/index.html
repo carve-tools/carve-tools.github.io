@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solera: guitar soleras to cut and build</title>
+<meta name="description" content="Complete solera designs for classical and steel-string guitars: full-size plan, assembly manual, cutting files and 3D models.">
+<!-- No domínio definitivo, estes endereços precisam ser completos (https://...). -->
+<link rel="alternate" hreflang="pt-BR" href="../">
+<link rel="alternate" hreflang="en" href="../en/">
+<link rel="alternate" hreflang="x-default" href="../en/">
+<link rel="preload" href="../fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="../viewer/viewer.js">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#modelos">Skip to the models</a>
+
+<div class="hero" id="topo">
+  <header>
+    <a class="brand" href="#topo">Solera <span>by carve.tools</span></a>
+    <nav aria-label="Main"><a href="#modelos">Models</a><a href="#pacote">The package</a><a href="#corte">How to cut</a><!--loja--><a href="#pronta">Ready-made</a><!--/loja--></nav>
+    <a class="lang" href="../" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português</a>
+    <!--loja--><button class="bag" data-bag aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h2.6l2.5 11.2h10.3l2.3-8H6"/><circle cx="9" cy="19.3" r="1.5"/><circle cx="16.6" cy="19.3" r="1.5"/></svg><b id="conta" hidden></b></button><!--/loja-->
+  </header>
+  <div class="view" id="vista">
+    <canvas id="c3d" tabindex="0" aria-label="Solera in 3D. Drag to rotate."></canvas>
+    <img id="espera" src="../img/m-torres.webp" data-photo="m" width="900" height="1020" alt="Assembled Torres SE 114 solera">
+    <div class="panel">
+      <div class="acts" role="group" aria-label="Move the solera"><button data-do="open" aria-pressed="false">Open the mold</button><button data-do="gate" aria-pressed="false">Remove the neck gate</button><button data-do="apart" aria-pressed="false">Separate the parts</button><button data-do="build" aria-pressed="false">Watch it go together</button></div>
+      <p class="said" role="status"></p>
+    </div>
+    <button class="full" id="cheia" aria-pressed="false">Full screen</button>
+  </div>
+  <div class="intro">
+    <h1>Build the solera for your guitar</h1>
+    <p>Buy the design and cut it from MDF: by hand, on your CNC, or at a cutting shop. Then follow the manual to put it together.</p>
+    <div class="offer" data-offer></div>
+  </div>
+</div>
+
+<nav class="models" id="modelos" aria-label="Choose a model"></nav>
+<div class="offer phone" data-offer></div>
+
+<section class="ways">
+  <figure class="big"><img src="../img/d-abre-torres.webp" data-photo="d-abre" width="1300" height="900" alt="Mold open in two halves, with the upper pins lifted" loading="lazy"><figcaption><h3>The mold opens like a book</h3><p>Pull the two upper pins and the halves swing on the lower one. The guitar comes out without stressing the sides.</p></figcaption></figure>
+  <figure><img src="../img/d-corte-torres.webp" data-photo="d-corte" width="1300" height="900" alt="Solera cut in half, showing the base, mold and frame" loading="lazy"><figcaption><h3>The base already has the dome of the top</h3><p>The dish is cut into the base itself, and a recess in the mold leaves room for the top’s overhang.</p></figcaption></figure>
+  <figure><img src="../img/d-portao-torres.webp" data-photo="d-portao" width="1300" height="900" alt="Solera seen from below, with the neck gate lowered" loading="lazy"><figcaption><h3>The neck gate drops out from below</h3><p>Turn the button and it comes down. To close it, push it back up and lock it.</p></figcaption></figure>
+</section>
+
+<section class="pack" id="pacote">
+  <div class="head"><h2>What’s in the package</h2><p id="nota">Click each part to see what’s inside.</p></div>
+  <div class="parts" id="partes" role="tablist" aria-label="Package contents">
+    <button role="tab" id="t-planta" data-tab="planta" aria-controls="palco" aria-selected="true"><span class=""><img src="../img/en/torres/mesa-m.webp" alt=""></span><b>Full-size plan</b><small>For cutting by hand</small></button>
+    <button role="tab" id="t-manual" data-tab="manual" aria-controls="palco" aria-selected="false" tabindex=-1><span class="top"><img src="../img/en/torres/cor-04.webp" alt=""></span><b>Assembly manual</b><small>18 pages</small></button>
+    <button role="tab" id="t-corte" data-tab="corte" aria-controls="palco" aria-selected="false" tabindex=-1><span class="sheet"><img src="../img/chapa-2-torres.webp" alt=""></span><b>Cutting files</b><small>G-code and DXF</small></button>
+    <button role="tab" id="t-modelos" data-tab="modelos" aria-controls="palco" aria-selected="false" tabindex=-1><span class="fit"><img src="../img/p/x-tudo.webp" alt=""></span><b>3D models</b><small>21 parts</small></button>
+  </div>
+  <div class="inside" id="palco" role="tabpanel" aria-labelledby="t-planta">
+    <div class="line"><p id="legenda"></p><div id="comandos"></div></div>
+    <div id="mostra"></div>
+    <div class="shelf"><button id="antes" aria-label="Previous item">Previous</button><ul id="itens"></ul><button id="depois" aria-label="Next item">Next</button></div>
+  </div>
+  <div class="offer" data-offer></div>
+</section>
+
+<section class="cut" id="corte">
+  <div class="head"><h2>You don’t need to own a CNC</h2></div>
+  <div class="three">
+    <article class="lead">
+      <h3>Have it cut</h3>
+      <p>Cabinet shops, panel cutting services and makerspaces cut MDF to order. You don’t need to know the machine: hand over the files and get the parts back.</p>
+      <ol><li>Send the cutting files, the 3D models and the manual pages that show the sheets.</li><li>The shop sees the material, sizes, bit and time, and gives you a price.</li><li>Pick up the parts, then sand, glue and assemble.</li></ol>
+      <dl data-ready><div><dt>Material</dt><dd>2 sheets, 1200 × 750 mm (47¼ × 29½ in)</dd></div><div><dt>Thickness</dt><dd>19.5 mm MDF (0.768 in)</dd></div><div><dt>Machine time</dt><dd>about 3 hours</dd></div></dl>
+    </article>
+    <article>
+      <h3>Cut it on your CNC</h3>
+      <p>The G-code is ready for Mach3 with a 1/4 in (6.35 mm) straight bit. For other machines, generate the toolpath from the DXF and, for the dish in the base, from the 3D model.</p>
+    </article>
+    <article>
+      <h3>Cut it by hand</h3>
+      <p>Glue the plan to the sheet, cut with a jigsaw or bandsaw and true up with a router. The dish in the base takes more work: the plan gives the depths and two templates to check it.</p>
+    </article>
+  </div>
+</section>
+
+<!--loja--><section class="other">
+  <form class="ask" id="pedido" data-done="Request noted. We will email you if the model joins the list.">
+    <div><h3>Can’t find your guitar?</h3><p>Request the model. The most requested ones get drawn first.</p></div>
+    <p><label for="p-qual">Which guitar?</label><input id="p-qual" placeholder="Maker, model, year" required></p>
+    <p><label for="p-mail">Email</label><input id="p-mail" type="email" autocomplete="email" required></p>
+    <button class="btn">Request model</button>
+  </form>
+</section><!--/loja-->
+
+<!--loja--><section class="ready" id="pronta">
+  <div><h2>Want one ready-made?</h2><p>We don’t make them yet. Join the interest list: it decides which models get made first, and you hear about it early.</p><img src="../img/m-torres.webp" data-photo="m" width="900" height="1020" alt="" loading="lazy"></div>
+  <form id="interesse" data-done="You’re on the list. We will email you when ready-made soleras are available.">
+    <p class="which">Model: <b data-name>Torres SE 114</b> <a href="#modelos">Change</a></p>
+    <label for="i-nome">Name</label><input id="i-nome" autocomplete="name" required>
+    <label for="i-mail">Email</label><input id="i-mail" type="email" autocomplete="email" required>
+    <button class="btn pale">Join the list</button>
+    <p class="fine">No commitment, no payment.</p>
+  </form>
+</section><!--/loja-->
+
+<section class="faq">
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Do I need to know 3D software?</summary><p>No. The plan and manual are PDFs. The 3D models are an extra for anyone who wants to adapt the design.</p></details>
+    <details data-ready><summary>What do I buy besides the files?</summary><p>Two sheets of MDF, 1/2" wood dowels, three 3/4" steel pins, one screw and glue. Sizes and quantities are in the manual.</p></details>
+    <details><summary>What if my MDF is a different thickness?</summary><p>The design assumes 19.5 mm (0.768 in). Measure the sheet before cutting: with another thickness, the joints will be loose or won’t go together.</p></details>
+    <details><summary>Can I pass the files on?</summary><p>No. The purchase covers your own workshop, and you may have a shop cut the parts for you.</p></details>
+  </div>
+</section>
+
+<footer><p><b>Solera</b> by carve.tools</p><!--loja--><p>Demo site. Prices and unreleased models are examples, and the forms send nothing.</p><!--/loja--></footer>
+
+<!--loja--><dialog id="janela" aria-labelledby="j-titulo"><button class="x" aria-label="Close">Close</button><div id="j-corpo"></div></dialog>
+<dialog id="carrinho" class="drawer" aria-labelledby="c-titulo"><div class="top"><h2 id="c-titulo">Cart</h2><p id="c-quantos"></p><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="c-corpo"></div><div id="c-pe" class="foot"></div></dialog><!--/loja-->
+<script type="module" src="../main.js"></script>
+<script type="module" src="../pacote.js"></script>
+</body>
+</html>
