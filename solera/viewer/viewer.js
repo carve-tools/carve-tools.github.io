@@ -18779,7 +18779,7 @@ var xS = null, SS = class {
 			TWO: r.DOLLY_PAN
 		}, this.controls.addEventListener("change", () => this.#s()), this.controls.addEventListener("start", () => {
 			this.flight = null;
-		}), this.box = new is(new W(-100, -100, 0), new W(100, 100, 100)), this.ticks = /* @__PURE__ */ new Set(), this.listeners = /* @__PURE__ */ new Set(), this.jitter = new U(.5, .5), this.fade = 0, this.realistic = !0, this.marked = [], this.hovered = [], this.moved = 0, this.samples = 0, this.batch = 1, this.sleeping = !1, this.background = [new J(), new J()], this.accent = new J("#2f7df6"), this.#e(), this.#t(), this.#n(), this.setQuality("normal"), new ResizeObserver(() => this.resize()).observe(e.parentElement), this.resize(), this.last = performance.now(), this.loop = (e) => this.#c(e), this.renderer.setAnimationLoop(this.loop);
+		}), this.box = new is(new W(-100, -100, 0), new W(100, 100, 100)), this.ticks = /* @__PURE__ */ new Set(), this.listeners = /* @__PURE__ */ new Set(), this.jitter = new U(.5, .5), this.fade = 0, this.realistic = !0, this.marked = [], this.hovered = [], this.fences = [], this.queue = 1, this.gap = 0, this.moved = 0, this.samples = 0, this.batch = 1, this.sleeping = !1, this.background = [new J(), new J()], this.accent = new J("#2f7df6"), this.#e(), this.#t(), this.#n(), this.setQuality("normal"), new ResizeObserver(() => this.resize()).observe(e.parentElement), this.resize(), this.last = performance.now(), this.loop = (e) => this.#c(e), this.renderer.setAnimationLoop(this.loop);
 	}
 	#e() {
 		let e = new go(), t = (t, n, r, i) => {
@@ -19130,7 +19130,7 @@ var xS = null, SS = class {
 			let r = n.t < .5 ? 4 * n.t ** 3 : 1 - (-2 * n.t + 2) ** 3 / 2, i = new C2(n.a.radius * (n.b.radius / n.a.radius) ** r, n.a.phi + (n.b.phi - n.a.phi) * r, n.a.theta + n.turn * r), a = new W().setFromSpherical(i);
 			this.controls.target.lerpVectors(n.from, n.to, r), this.camera.position.set(a.x, -a.z, a.y).add(this.controls.target), n.t >= 1 && (this.flight = null), this.moved = e, this.samples = 0;
 		}
-		if (this.controls.update(), n && (this.moved = e, this.samples = 0), (!this.sleeping || this.redraw) && !this.#u(e)) {
+		if (this.controls.update(), n && (this.moved = e, this.samples = 0), (!this.sleeping || this.redraw) && !(this.gap && e - this.sent < this.gap) && !this.#u(e)) {
 			if (!(e - this.moved > 140) || this.samples === 0) this.#d();
 			else if (this.samples < this.maxSamples) for (let e = 0; e < this.batch && this.samples < this.maxSamples; e++) this.#f();
 			this.samples >= Math.min(ES, this.maxSamples) && this.samples > 1 && (this.fade = Math.min(1, this.fade + t * 1e3 / TS)), this.#h(), this.#l(e), this.samples >= this.maxSamples && (this.fade >= 1 || this.maxSamples === 1) && !this.flight && (this.sleeping = !0);
@@ -19138,12 +19138,15 @@ var xS = null, SS = class {
 	}
 	#l(e) {
 		let t = this.renderer.getContext();
-		this.fence = t.fenceSync(t.SYNC_GPU_COMMANDS_COMPLETE, 0), this.sent = e, t.flush();
+		this.fences.push([t.fenceSync(t.SYNC_GPU_COMMANDS_COMPLETE, 0), e]), this.sent = e, t.flush();
 	}
 	#u(e) {
-		if (!this.fence) return !1;
-		let t = this.renderer.getContext();
-		return t.clientWaitSync(this.fence, 0, 0) === t.TIMEOUT_EXPIRED && e - this.sent < 3e3 || (t.deleteSync(this.fence), this.fence = null, this.gpuTime = e - this.sent, this.batch = this.gpuTime < 20 ? Math.min(4, this.batch + .25) : Math.max(1, this.batch * .6), !1);
+		let t = this.renderer.getContext(), n = this.fences, r = !1;
+		for (; n.length && (t.clientWaitSync(n[0][0], 0, 0) !== t.TIMEOUT_EXPIRED || e - n[0][1] > 3e3);) {
+			let [i, a] = n.shift();
+			t.deleteSync(i), this.gpuTime = e - a, r = !0;
+		}
+		return n.length >= this.queue || (r && (this.batch = this.gpuTime < 20 ? Math.min(4, this.batch + .25) : Math.max(1, this.batch * .6)), !1);
 	}
 	#d() {
 		this.radius && (this.lighting.prepare(0, this.realistic), this.jitter.set(.5, .5), this.renderer.setRenderTarget(this.live), this.renderer.setClearColor(0, 0), this.renderer.clear(), this.renderer.render(this.scene, this.camera), this.samples = 1, this.fade = 0, this.maskDirty = !0);
@@ -21611,9 +21614,9 @@ var _k = [
 	update() {
 		let { stock: e } = this.player;
 		if (e.dirty) {
-			let [t, n] = e.dirty, r = t * e.nx, i = (n + 1) * e.nx, a = this.half, o = e.depth, s = v3.toHalfFloat;
-			for (let e = r; e < i; e++) a[e] = o[e] ? s(o[e]) : 0;
-			if (n - t > 240 && (this.sent = !1), this.sent) for (let r = t; r <= n; r++) this.texture.addUpdateRange(r * e.nx * 4, e.nx * 4);
+			let [t, n, r, i] = e.dirty, a = e.nx, o = this.half, s = e.depth, c = v3.toHalfFloat;
+			for (let e = t; e <= n; e++) for (let t = e * a + r, n = e * a + i; t <= n; t++) o[t] = s[t] ? c(s[t]) : 0;
+			if (n - t > 240 && (this.sent = !1), this.sent) for (let e = t; e <= n; e++) this.texture.addUpdateRange((e * a + r) * 4, (i - r + 1) * 4);
 			else this.texture.clearUpdateRanges();
 			this.texture.needsUpdate = !0, e.dirty = null;
 		}
@@ -21630,7 +21633,12 @@ var _k = [
 		this.box = e, this.cell = Math.max(e.w, e.h) / t, this.nx = Math.max(2, Math.round(e.w / this.cell)), this.ny = Math.max(2, Math.round(e.h / this.cell)), this.depth = new Float32Array(this.nx * this.ny), this.dirty = null;
 	}
 	reset(e) {
-		e ? this.depth.set(e) : this.depth.fill(0), this.dirty = [0, this.ny - 1];
+		e ? this.depth.set(e) : this.depth.fill(0), this.dirty = [
+			0,
+			this.ny - 1,
+			0,
+			this.nx - 1
+		];
 	}
 	cut(e, t, n, r) {
 		if (Math.min(e.z0, e.z1) >= 0) return;
@@ -21648,7 +21656,13 @@ var _k = [
 				u > v && (f *= (r - Math.sqrt(u)) / o + .5), f > l[i] && (l[i] = f);
 			}
 		}
-		this.dirty = this.dirty ? [Math.min(this.dirty[0], S), Math.max(this.dirty[1], C)] : [S, C];
+		let T = this.dirty;
+		T ? (T[0] = Math.min(T[0], S), T[1] = Math.max(T[1], C), T[2] = Math.min(T[2], b), T[3] = Math.max(T[3], x)) : this.dirty = [
+			S,
+			C,
+			b,
+			x
+		];
 	}
 }, Sk = class {
 	constructor(e, t, n, r) {
@@ -21718,8 +21732,9 @@ var Tk = class {
 		new ResizeObserver(() => {
 			let t = `${e.clientWidth}x${e.clientHeight}`;
 			t !== s && this.scene && this.dir && !this.stage.busyStills && (s = t, this.refit ? this.refit() : this.fit(this.dir, 0));
-		}).observe(e), new IntersectionObserver(([e]) => {
-			this.stage.renderer.setAnimationLoop(e.isIntersecting ? this.stage.loop : null);
+		}).observe(e), new IntersectionObserver((e) => {
+			let t = e.at(-1);
+			this.stage.renderer.setAnimationLoop(t.isIntersecting ? this.stage.loop : null);
 		}).observe(e);
 	}
 	free(e) {

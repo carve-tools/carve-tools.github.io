@@ -58,8 +58,7 @@ async function mill(k) {
   const it = cnc, btn = $('button', bench), bar = $('input', bench), note = $('p', bench), first = c.ops.findIndex((o) => /^(Contorno|Concavidade)/.test(o[1])), a = c.ops[first]?.[0] ?? 0, b = c.ops[first + 1]?.[0] ?? c.time;
   const tell = () => { const t = it.time, end = t >= it.prog.duration - 0.01; bar.value = t / it.prog.duration * 1000; btn.textContent = say(it.playing ? 'Pausar' : end ? 'Ver de novo' : 'Continuar'); note.textContent = end ? say('Pronto: {0} de corte', clock(c.time)) : say('{0} de {1} · {2}', clock(t), clock(c.time), c.ops.findLast((o) => o[0] <= t)?.[lang === 'en' ? 2 : 1] ?? ''); };
   const views = [['De perto', true], ['Máquina inteira', false]].map(([n, near]) => { const v = Object.assign(document.createElement('button'), { textContent: say(n), onclick: () => { it.look(near); mark(); } }); v.near = near; return v; }), mark = () => views.forEach((v) => v.setAttribute('aria-pressed', v.near === it.near));
-  it.load(c, a + (b - a) * 0.3, tell); tools.replaceChildren(...views); mark(); tell(); btn.onclick = () => it.play(!it.playing); bar.oninput = () => it.seek(bar.value / 1000 * it.prog.duration); if (!calm) it.play(true); window.cnc = it;
-  stop = () => { it.playing = false; };
+  stop = () => it.rest(); bench.classList.add('wait'); if (!await it.load(c, a + (b - a) * 0.3, tell)) return; bench.classList.remove('wait'); tools.replaceChildren(...views); mark(); tell(); btn.onclick = () => it.play(!it.playing); bar.oninput = () => it.seek(bar.value / 1000 * it.prog.duration); if (!calm) it.play(true); window.cnc = it;
 }
 
 // --- DXF: camadas que ligam e desligam ----------------------------------------------------------
