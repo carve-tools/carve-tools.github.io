@@ -8,4 +8,13 @@ export async function loadSolera({ id, name }, base = at('viewer/')) {
   const [data, bin] = await got.get(id);
   return [{ ...data, name, units: 'mm' }, data.parts.map((p) => { const [vo, vn, io, n] = data.meshes[p.mesh]; return mesh(Float32Array.from(new Int16Array(bin, vo, vn * 3), (v) => v / 10), new Uint32Array(new Uint16Array(bin, io, n))); })];
 }
+/** O celular pode tirar a placa gráfica da página (ao dobrar, trocar de aplicativo ou faltar memória): refaz o 3D num canvas novo. */
+export function revive(viewer, lost, again) {
+  const old = viewer.stage.canvas;
+  old.addEventListener('webglcontextlost', () => {
+    viewer.stop(); viewer.stage.renderer.setAnimationLoop(null); viewer.scene = viewer.refit = null; viewer.stage.resize = () => {}; lost(); // o antigo não reage mais a nada
+    const retry = () => { if (document.hidden) return document.addEventListener('visibilitychange', retry, { once: true }); const next = old.cloneNode(true); old.replaceWith(next); again(next); };
+    setTimeout(retry, 600);
+  }, { once: true });
+}
 export { Viewer };

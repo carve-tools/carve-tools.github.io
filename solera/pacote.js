@@ -60,9 +60,9 @@ async function drawing(k) {
 // --- Peças em 3D --------------------------------------------------------------------------------
 let canvas;
 async function piece(src) {
-  const id = now.item, m = current(), { solera } = await import('./main.js'), { load, Viewer } = await solera, scene3d = await load(m); if (now.tab !== 'modelos' || now.item !== id || m !== current()) return;
+  const id = now.item, m = current(), { solera } = await import('./main.js'), { load, Viewer, revive } = await solera, scene3d = await load(m); if (now.tab !== 'modelos' || now.item !== id || m !== current()) return;
   canvas ??= Object.assign(document.createElement('div'), { className: 'piece', innerHTML: `<canvas tabindex="0" aria-label="${say('Peça em 3D. Arraste para girar.')}"></canvas>` }); show.replaceChildren(canvas);
-  if (!viewer) { viewer = new Viewer($('canvas', canvas), { background: '#f4f6f6', edge: '#dde2e2', shadow: [0.3, 0.1], accent: '#f15a30', padding: () => [24, 20, 24, 20] }); } window.pecas = viewer;
+  if (!viewer) { viewer = new Viewer($('canvas', canvas), { background: '#f4f6f6', edge: '#dde2e2', shadow: [0.3, 0.1], accent: '#f15a30', padding: () => [24, 20, 24, 20] }); revive(viewer, () => { viewer = null; }, () => { canvas = null; if (now.tab === 'modelos') open(now.item); }); } window.pecas = viewer;
   const [all, shapes] = scene3d, i = all.parts.findIndex((p) => p.src === src), whole = src === null, off = { joints: [], actions: [], steps: [] };
   viewer.load(whole ? { ...all, ...off } : { ...all, ...off, parts: [all.parts[i]] }, whole ? shapes.map((g) => g.clone()) : [shapes[i].clone()]);
   viewer.dir = whole ? [-0.7, -1, 0.6] : [-0.62, -1, 0.9]; viewer.refit = whole ? () => viewer.fitApart(0.4) : null; viewer.fit(viewer.dir, 0); if (whole) { viewer.refit(); viewer.play([{ seconds: 1.4, explode: 0.4 }]); }

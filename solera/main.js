@@ -71,16 +71,20 @@ async function go(next) {
   await viewer.play(steps);
 }
 async function show(m) {
-  if (!viewer) return; let s; try { s = await load(m); } catch (e) { console.warn('3D indisponível:', e.message); return; } if (m !== current()) return; // trocou enquanto carregava
+  if (!viewer) return; let s; try { s = await load(m); } catch (e) { console.warn('3D indisponível:', e.message); return; } if (m !== current() || !viewer) return; // trocou ou caiu enquanto carregava
   viewer.stop(); viewer.load(...s); want = {}; for (const b of $$('.acts button')) b.setAttribute('aria-pressed', false); said.textContent = m.price || !OPEN ? '' : say('Prévia. Este modelo ainda não está à venda.'); viewer.fit(viewer.dir ?? VIEW.rest, 0); }
 for (const b of $$('.acts button')) b.onclick = () => viewer && go(want[b.dataset.do] ? {} : { [b.dataset.do]: true });
 function setWide(on) { wide = on; view.classList.toggle('wide', on); document.body.classList.toggle('locked', on); $('#cheia').textContent = say(on ? 'Sair da tela cheia' : 'Tela cheia'); $('#cheia').setAttribute('aria-pressed', on); viewer?.free(on); }
 $('#cheia').onclick = () => setWide(!wide); addEventListener('keydown', (e) => { if (e.key === 'Escape' && wide) setWide(false); });
-export const solera = import('./solera3d.js').then(async ({ loadSolera, Viewer }) => ({ Viewer, load: loadSolera })); // também usada nas peças do pacote
+export const solera = import('./solera3d.js').then(({ loadSolera, Viewer, revive }) => ({ Viewer, revive, load: loadSolera })); // também usada nas peças do pacote
 (async () => {
   try {
-    const { Viewer, load: ready } = await solera; await ready(current()); load = ready;
-    viewer = new Viewer($('#c3d'), { background: '#f4f6f6', edge: '#dde2e2', shadow: [0.34, 0.1], accent: '#f15a30', padding }); viewer.dir = VIEW.rest; follow(show); await load(current()); view.classList.add('on'); window.solera = viewer;
+    const { Viewer, revive, load: ready } = await solera; await ready(current()); load = ready;
+    const start = async (canvas) => {
+      viewer = new Viewer(canvas, { background: '#f4f6f6', edge: '#dde2e2', shadow: [0.34, 0.1], accent: '#f15a30', padding }); viewer.dir = VIEW.rest; viewer.free(wide); window.solera = viewer;
+      revive(viewer, () => { viewer = null; view.classList.remove('on'); }, (c) => start(c).then(() => show(current())).then(() => view.classList.add('on')).catch((e) => console.warn('3D indisponível:', e.message))); // enquanto isso, fica a foto
+    };
+    await start($('#c3d')); follow(show); await load(current()); view.classList.add('on');
   } catch (e) { console.warn('3D indisponível:', e.message); $('.panel').hidden = $('#cheia').hidden = true; $('#c3d').remove(); } // fica a foto
 })();
 
