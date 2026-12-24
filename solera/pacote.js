@@ -103,7 +103,7 @@ function fill(item = 0) {
 }
 const tabs = $$('#partes [role=tab]');
 tabs.forEach((t, i) => {
-  t.onclick = () => { now = { tab: t.dataset.tab, item: 0 }; for (const o of tabs) { o.setAttribute('aria-selected', o === t); o.tabIndex = o === t ? 0 : -1; } stage.setAttribute('aria-labelledby', t.id); fill(); if (innerWidth <= 820) stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
+  t.onclick = () => { now = { tab: t.dataset.tab, item: 0 }; for (const o of tabs) { o.setAttribute('aria-selected', o === t); o.tabIndex = o === t ? 0 : -1; } stage.setAttribute('aria-labelledby', t.id); fill(); };
   t.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.click(); n.focus(); } };
 });
 $('#antes').onclick = () => open(now.item - 1); $('#depois').onclick = () => open(now.item + 1); fill();

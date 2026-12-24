@@ -12,8 +12,8 @@
 <link rel="alternate" hreflang="x-default" href="en/">
 <!--so-pt--><script>try { const l = localStorage.getItem('idioma') ?? (/^pt/i.test(navigator.language) ? 'pt-BR' : 'en'); if (l === 'en') location.replace('en/' + location.search + location.hash); } catch {}</script><!--/so-pt-->
 <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="c/a7233dce64/viewer/viewer.js">
-<link rel="stylesheet" href="c/a7233dce64/style.css">
+<link rel="modulepreload" href="c/9e14a481a6/viewer/viewer.js">
+<link rel="stylesheet" href="c/9e14a481a6/style.css">
 </head>
 <body>
 <a class="skip" href="#modelos">Ir para os modelos</a>
@@ -57,7 +57,7 @@
 </section>
 
 <section class="pack" id="pacote">
-  <div class="head"><h2>O que vem no pacote</h2><p id="nota">Clique em cada parte para ver o que tem dentro.</p></div>
+  <div class="head"><div><h2>O que vem no pacote</h2><p id="nota">Clique em cada parte para ver o que tem dentro.</p></div><div class="offer" data-offer></div></div>
   <div class="parts" id="partes" role="tablist" aria-label="Partes do pacote">
     <button role="tab" id="t-planta" data-tab="planta" aria-controls="palco" aria-selected="true"><span class=""><img src="img/pt-BR/torres/mesa-m.webp" alt=""></span><b>Planta em tamanho real</b><small>Para cortar à mão</small></button>
     <button role="tab" id="t-manual" data-tab="manual" aria-controls="palco" aria-selected="false" tabindex=-1><span class="top"><img src="img/pt-BR/torres/cor-04.webp" alt=""></span><b>Manual de montagem</b><small>18 folhas</small></button>
@@ -69,7 +69,6 @@
     <div id="mostra"></div>
     <div class="shelf"><button id="antes" aria-label="Item anterior">Anterior</button><ul id="itens"></ul><button id="depois" aria-label="Próximo item">Próximo</button></div>
   </div>
-  <div class="offer" data-offer></div>
 </section>
 
 <section class="cut" id="corte">
@@ -130,7 +129,7 @@
 
 <!--loja--><dialog id="janela" aria-labelledby="j-titulo"><button class="x" aria-label="Fechar">Fechar</button><div id="j-corpo"></div></dialog>
 <dialog id="carrinho" class="drawer" aria-labelledby="c-titulo"><div class="top"><h2 id="c-titulo">Carrinho</h2><p id="c-quantos"></p><button class="x" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="c-corpo"></div><div id="c-pe" class="foot"></div></dialog><!--/loja-->
-<script type="module" src="c/a7233dce64/main.js"></script>
-<script type="module" src="c/a7233dce64/pacote.js"></script>
+<script type="module" src="c/9e14a481a6/main.js"></script>
+<script type="module" src="c/9e14a481a6/pacote.js"></script>
 </body>
 </html>
