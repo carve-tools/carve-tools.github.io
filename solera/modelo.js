@@ -2,7 +2,7 @@
 import { MODELS as RAW, OPEN } from './modelos.js';
 import { money, say, size } from './idioma.js';
 export { OPEN };
-export const MODELS = RAW.map((r) => (OPEN ? r : { ...r, price: undefined })).map((m) => ({ ...m, name: say(m.name), kind: say(m.kind), size: size(m.body[3], m.body[0]), value: m.price ?? 0, price: m.price && money(m.price) }));
+export const MODELS = RAW.map((r) => (OPEN ? r : { ...r, price: undefined })).map((m) => ({ ...m, name: say(m.name), kind: say(m.kind), size: size(m.body[3], m.body[0]), value: m.price ?? 0, price: m.price && money(m.price), was: m.price && m.full > m.price ? `<s>${money(m.full)}</s> ` : '' }));
 let now = MODELS.find((m) => m.id === new URLSearchParams(location.search).get('modelo')) ?? MODELS[0]; const heard = [];
 export const current = () => now;
 /** Chama `fn` agora e a cada troca. */

@@ -26,7 +26,7 @@ const bag = $('#carrinho'), PARTS = [[`${lang}/v-planta`, 'Planta'], [`${lang}/v
 const others = (title) => { const l = MODELS.filter((m) => m.price && !has(m.id)); return l.length ? `<h3>${title}</h3><ul class="more">${l.map((m) => `<li><img src="${at(`img/s-${m.id}.webp`)}" width="240" height="272" alt=""><p><b>${m.name}</b><small>${m.kind}, ${m.price}</small></p><button data-add="${m.id}" aria-label="${say('Adicionar {0}', m.name)}">${say('Adicionar')}</button></li>`).join('')}</ul>` : ''; };
 function offers() {
   const m = current(), mine = has(m.id);
-  for (const o of $$('[data-offer]')) o.innerHTML = `<p><b>${m.name}</b><small>${m.kind}, ${m.size}</small></p>${!OPEN ? `<strong>${say('Em breve')}</strong>` : !m.price ? `<button class="btn" data-window="aviso">${say('Avise quando sair')}</button>` : `<strong>${m.price}</strong><button class="btn" ${mine ? 'data-bag' : `data-add="${m.id}"`}>${say(mine ? 'Ver no carrinho' : 'Adicionar ao carrinho')}</button>`}`;
+  for (const o of $$('[data-offer]')) o.innerHTML = `<p><b>${m.name}</b><small>${m.kind}, ${m.size}</small></p>${!OPEN ? `<strong>${say('Em breve')}</strong>` : !m.price ? `<button class="btn" data-window="aviso">${say('Avise quando sair')}</button>` : `<strong>${m.was && `<em>${say('Promoção de lançamento')}</em>`}${m.was}${m.price}</strong><button class="btn" ${mine ? 'data-bag' : `data-add="${m.id}"`}>${say(mine ? 'Ver no carrinho' : 'Adicionar ao carrinho')}</button>`}`;
 }
 follow(offers);
 if (OPEN) watch(() => {

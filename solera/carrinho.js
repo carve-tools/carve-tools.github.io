@@ -15,6 +15,6 @@ export const clear = () => save([]);
 export const watch = (fn) => { heard.push(fn); fn(); };
 addEventListener('storage', (e) => { if (e.key === KEY || e.key === null) tell(); });
 /** As linhas do carrinho, iguais na gaveta e no pagamento. */
-export const lines = () => `<ul class="lines">${items().map((m) => `<li><img src="${at(`img/m-${m.id}.webp`)}" width="900" height="1020" alt=""><div><p class="row"><b>${m.name}</b><strong>${m.price}</strong></p><small>${m.kind}, ${m.size}</small><p class="row"><small>${say('Pacote digital')}</small><button class="text" data-remove="${m.id}" aria-label="${say('Remover {0}', m.name)}">${say('Remover')}</button></p></div></li>`).join('')}</ul>`;
+export const lines = () => `<ul class="lines">${items().map((m) => `<li><img src="${at(`img/m-${m.id}.webp`)}" width="900" height="1020" alt=""><div><p class="row"><b>${m.name}</b><strong>${m.was}${m.price}</strong></p><small>${m.kind}, ${m.size}</small><p class="row"><small>${say('Pacote digital')}</small><button class="text" data-remove="${m.id}" aria-label="${say('Remover {0}', m.name)}">${say('Remover')}</button></p></div></li>`).join('')}</ul>`;
 export const sum = () => `<p class="sum"><span>${say('Total')}</span><strong>${total()}</strong></p>`;
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-remove]'); if (b) remove(b.dataset.remove); });
