@@ -21796,4 +21796,4 @@ var Tk = class {
 		this.model.place();
 	}
 };
-export { bk as CutView, Sk as Player, T3 as THREE, Tk as Viewer, bS as light, wk as mesh };
+export { bk as CutView, S9 as OrbitControls, Sk as Player, T3 as THREE, Tk as Viewer, bS as light, wk as mesh };

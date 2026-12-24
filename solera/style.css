@@ -146,3 +146,4 @@ s { font-weight: 450; color: var(--mute); text-decoration-thickness: 1px; } .off
 @media (max-width: 600px) { .three .lead > p { font-size: 16px; } .three .lead li { font-size: 15.5px; line-height: 1.35; } .three dt { flex: none; } .three dd { font-size: 15px; text-align: right; } }
 .mill { display: grid; grid-template-rows: minmax(0, 1fr) auto; } .mill > div:first-child { position: relative; min-height: 0; } .mill canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; } .mill .run { width: auto; padding: 2px 20px; flex-wrap: nowrap; } @media (max-width: 820px) { .mill .run { flex-wrap: wrap; padding: 6px 18px 0; gap: 0 14px; } .mill .run p { width: 100%; order: -1; } }
 .mill canvas { transition: opacity .25s; } .mill.wait canvas { opacity: 0; } .mill.wait .run { visibility: hidden; }
+.mill > div:first-child { background: radial-gradient(ellipse 90% 85% at 50% 58%, #f4f6f6 15%, #d3d9d9); }
