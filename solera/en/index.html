@@ -105,7 +105,7 @@
   </form>
 </section><!--/loja-->
 
-<section class="faq">
+<section class="faq" id="duvidas">
   <h2>Questions</h2>
   <div>
     <details><summary>Do I need to know 3D software?</summary><p>No. The plan and manual are PDFs. The 3D models are an extra for anyone who wants to adapt the design.</p></details>
@@ -115,7 +115,15 @@
   </div>
 </section>
 
-<footer><p><b>Solera</b> by carve.tools</p><!--loja--><p>Demo site. Prices and unreleased models are examples, and the forms send nothing.</p><!--/loja--></footer>
+<footer>
+  <div class="who"><a class="brand" href="#topo">Solera <span>by carve.tools</span></a><p>Solera designs to cut from MDF, with a full-size plan, an assembly manual and cutting files.</p></div>
+  <nav aria-label="Footer">
+    <div><h2>Models</h2><ul id="f-modelos"></ul></div>
+    <div><h2>The design</h2><ul><li><a href="#pacote">What’s in the package</a></li><li><a href="#corte">How to cut</a></li><li><a href="#duvidas">Questions</a></li><!--loja--><li><a href="#pedido">Request model</a></li><!--/loja--></ul></div>
+    <div><h2>Also from carve.tools</h2><ul><li><a href="https://carve.tools/kerf/">Kerf</a><small>CAM for CNC routers, in the browser</small></li><li><a href="https://carve.tools/fervo-box/">Fervo Box</a><small>Temperature controller, open hardware</small></li></ul></div>
+  </nav>
+  <div class="end"><p>© 2026 carve.tools</p><!--loja--><p>Demo site: nothing is charged or sent.</p><!--/loja--></div>
+</footer>
 
 <!--loja--><dialog id="janela" aria-labelledby="j-titulo"><button class="x" aria-label="Close">Close</button><div id="j-corpo"></div></dialog>
 <dialog id="carrinho" class="drawer" aria-labelledby="c-titulo"><div class="top"><h2 id="c-titulo">Cart</h2><p id="c-quantos"></p><button class="x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="c-corpo"></div><div id="c-pe" class="foot"></div></dialog><!--/loja-->

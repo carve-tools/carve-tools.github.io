@@ -106,7 +106,7 @@
   </form>
 </section><!--/loja-->
 
-<section class="faq">
+<section class="faq" id="duvidas">
   <h2>Dúvidas</h2>
   <div>
     <details><summary>Preciso saber usar programa 3D?</summary><p>Não. A planta e o manual são PDFs. Os modelos 3D são um extra para quem quer adaptar o projeto.</p></details>
@@ -116,7 +116,15 @@
   </div>
 </section>
 
-<footer><p><b>Solera</b> by carve.tools</p><!--loja--><p>Site de demonstração. Preços e modelos ainda não lançados são exemplos, e os formulários não enviam nada.</p><!--/loja--></footer>
+<footer>
+  <div class="who"><a class="brand" href="#topo">Solera <span>by carve.tools</span></a><p>Projetos de solera para cortar em MDF, com planta em tamanho real, manual de montagem e arquivos de corte.</p></div>
+  <nav aria-label="Rodapé">
+    <div><h2>Modelos</h2><ul id="f-modelos"></ul></div>
+    <div><h2>O projeto</h2><ul><li><a href="#pacote">O que vem no pacote</a></li><li><a href="#corte">Como cortar</a></li><li><a href="#duvidas">Dúvidas</a></li><!--loja--><li><a href="#pedido">Solicitar modelo</a></li><!--/loja--></ul></div>
+    <div><h2>Também da carve.tools</h2><ul><li><a href="https://carve.tools/kerf/">Kerf</a><small>CAM para CNC, no navegador</small></li><li><a href="https://carve.tools/fervo-box/">Fervo Box</a><small>Controlador de temperatura, hardware aberto</small></li></ul></div>
+  </nav>
+  <div class="end"><p>© 2026 carve.tools</p><!--loja--><p>Site em demonstração: nada é cobrado nem enviado.</p><!--/loja--></div>
+</footer>
 
 <!--loja--><dialog id="janela" aria-labelledby="j-titulo"><button class="x" aria-label="Fechar">Fechar</button><div id="j-corpo"></div></dialog>
 <dialog id="carrinho" class="drawer" aria-labelledby="c-titulo"><div class="top"><h2 id="c-titulo">Carrinho</h2><p id="c-quantos"></p><button class="x" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div id="c-corpo"></div><div id="c-pe" class="foot"></div></dialog><!--/loja-->
