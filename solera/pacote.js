@@ -48,6 +48,20 @@ async function machine(k) {
   stop = () => { cancelAnimationFrame(frame); eye.disconnect(); size.disconnect(); };
 }
 
+// --- G-code em 3D: a CNC cortando. Sem 3D no aparelho, fica o desenho de cima ------------------------
+let cnc, bench;
+async function mill(k) {
+  let Cnc, revive; try { [{ Cnc }, { revive }] = await Promise.all([import('./cnc.js'), import('./solera3d.js')]); } catch { return machine(k); }
+  if (!await files() || now.tab !== 'corte' || now.item !== k) return; const c = data.cuts[k];
+  bench ??= Object.assign(document.createElement('div'), { className: 'mill', innerHTML: `<div><canvas tabindex="0" aria-label="${say('CNC cortando a chapa em 3D. Arraste para girar.')}"></canvas></div><div class="run"><button></button><input type="range" min="0" max="1000" value="0" aria-label="${say('Momento do corte')}"><p></p></div>` }); show.replaceChildren(bench);
+  try { if (!cnc) { cnc = new Cnc($('canvas', bench)); revive(cnc.viewer, () => { cnc = null; }, () => { bench = null; if (now.tab === 'corte' && now.item < 2) open(now.item); }); } } catch { cnc = bench = null; return machine(k); }
+  const it = cnc, btn = $('button', bench), bar = $('input', bench), note = $('p', bench), first = c.ops.findIndex((o) => /^(Contorno|Concavidade)/.test(o[1])), a = c.ops[first]?.[0] ?? 0, b = c.ops[first + 1]?.[0] ?? c.time;
+  const tell = () => { const t = it.time, end = t >= it.prog.duration - 0.01; bar.value = t / it.prog.duration * 1000; btn.textContent = say(it.playing ? 'Pausar' : end ? 'Ver de novo' : 'Continuar'); note.textContent = end ? say('Pronto: {0} de corte', clock(c.time)) : say('{0} de {1} · {2}', clock(t), clock(c.time), c.ops.findLast((o) => o[0] <= t)?.[lang === 'en' ? 2 : 1] ?? ''); };
+  const views = [['De perto', true], ['Máquina inteira', false]].map(([n, near]) => { const v = Object.assign(document.createElement('button'), { textContent: say(n), onclick: () => { it.look(near); mark(); } }); v.near = near; return v; }), mark = () => views.forEach((v) => v.setAttribute('aria-pressed', v.near === it.near));
+  it.load(c, a + (b - a) * 0.3, tell); tools.replaceChildren(...views); mark(); tell(); btn.onclick = () => it.play(!it.playing); bar.oninput = () => it.seek(bar.value / 1000 * it.prog.duration); if (!calm) it.play(true); window.cnc = it;
+  stop = () => { it.playing = false; };
+}
+
 // --- DXF: camadas que ligam e desligam ----------------------------------------------------------
 const LAYER = (n) => ({ CHAPA: [say('Chapa'), '#8f8b84'], CONTORNO_PASSANTE: [say('Contorno, atravessa'), '#14232f'], RECORTE_PASSANTE: [say('Recorte, atravessa'), '#1f62c4'], FURO_PASSANTE: [say('Furo, atravessa'), '#c23b22'], CONCAVIDADE: [say('Curva da base, a cada {0} mm', number(0.5)), '#1c7a56'] })[n]
   ?? (/^REBAIXO/.test(n) ? [say('Rebaixo de {0} mm', number(+n.split('_')[1])), '#b3701a'] : /^POR_TRAS/.test(n) ? [say('Furo por trás, {0} mm', n.split('_').at(-1)), '#8142a8'] : /^FURO/.test(n) ? [say('Furo de {0} mm', n.split('_')[1]), '#8142a8'] : [n, '#14232f']);
@@ -87,7 +101,7 @@ const TABS = {
   ],
   manual: () => TITLES.map((t, i) => { const words = say(version === 'cor' ? 'Folha {0} de 18, versão em cores.' : 'Folha {0} de 18, versão em desenho técnico.', i + 1); return SAMPLE.has(i + 1) ? paper(`${version}-${pad(i + 1)}`, t, words, ...PAGE, 1250) : blank(t, words, PAGE); }),
   corte: () => [['G-code, chapa {0}', '{0}. Molde e portão.', nc('molde')], ['G-code, chapa {0}', '{0}. Base e pés.', nc('base')], ['DXF, chapa {0}', '{0}. Cada operação numa camada.', 'molde-e-portao-1200x750x19.5mm.dxf'], ['DXF, chapa {0}', '{0}. Cada operação numa camada.', 'base-e-pes-1200x750x19.5mm.dxf']]
-    .map(([t, words, file], i) => ({ thumb: at(`img/chapa-${i % 2 + 1}-${current().id}-m.webp`), cover: true, title: say(t, i % 2 + 1), say: say(words, say(file)), open: () => (i < 2 ? machine(i) : drawing(i - 2)) })),
+    .map(([t, words, file], i) => ({ thumb: at(`img/chapa-${i % 2 + 1}-${current().id}-m.webp`), cover: true, title: say(t, i % 2 + 1), say: say(words, say(file)), open: () => (i < 2 ? mill(i) : drawing(i - 2)) })),
   modelos: () => PIECES.map(([src, title, thumb]) => ({ thumb: at(`img/p/x-${thumb ?? src}.webp`), plain: true, title, say: src ? say('{0}.stl. Arraste para girar.', src) : say('21 arquivos STL. Arraste para girar.'), open: () => piece(src) })),
 };
 let list = [];
